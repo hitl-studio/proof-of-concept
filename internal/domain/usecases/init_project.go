@@ -7,7 +7,7 @@ import (
 )
 
 // InitializeProjectUseCase prepares a project and its current working state.
-type InitializeProjectUseCase interface {
+type InitProject interface {
 	// Initialize prepares and returns the current project.
-	Initialize(ctx context.Context) (models.Project, error)
+	Init(ctx context.Context) (models.Project, error)
 }
