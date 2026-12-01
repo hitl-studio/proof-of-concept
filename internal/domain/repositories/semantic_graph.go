@@ -6,29 +6,39 @@ import (
 	"poc/internal/domain/models"
 )
 
-// SemanticGraphRepository provides persistent access to the semantic graph.
-type SemanticGraphRepository interface {
-	// GetGraph returns the current semantic graph.
+// SemanticGraph persists and retrieves the current semantic graph.
+type SemanticGraph interface {
+	// GetGraph returns the complete current graph or an empty graph when none is stored.
 	GetGraph(ctx context.Context) (models.SemanticGraph, error)
 
-	// SaveGraph saves the complete semantic graph.
+	// SaveGraph atomically replaces the complete graph, including its root and structure.
+	// An empty graph removes the previously stored graph.
 	SaveGraph(ctx context.Context, graph models.SemanticGraph) error
 
-	// DeleteGraph deletes the complete semantic graph.
+	// DeleteGraph atomically removes the complete graph.
 	DeleteGraph(ctx context.Context) error
 
-	// GetNode returns one semantic node by its identifier.
+	// GetNode returns one semantic node with its changes and child identifiers without
+	// loading the contents of its children. It returns an error when the node is absent.
 	GetNode(ctx context.Context, nodeID string) (models.SemanticNode, error)
 
-	// SaveNode saves one semantic node.
-	SaveNode(ctx context.Context, node models.SemanticNode) error
+	// UpdateNode replaces an existing node's type, states, changes, and outgoing child
+	// relations while preserving its incoming parent or root relation. It returns an
+	// error when the node is absent and never creates a new semantic node.
+	UpdateNode(ctx context.Context, node models.SemanticNode) error
 
-	// SaveNodes atomically saves a collection of semantic nodes.
+	// SaveNodes atomically replaces existing nodes and creates new nodes. New nodes must
+	// be connected through child relations supplied by nodes in the same collection.
+	// The operation does not create or replace the graph root.
 	SaveNodes(ctx context.Context, nodes []models.SemanticNode) error
 
-	// DeleteNode deletes one semantic node.
+	// DeleteNode deletes a node with its complete semantic subtree, then removes every
+	// remaining node that neither contains changes nor leads to a node containing them.
+	// Deleting an absent node has no effect.
 	DeleteNode(ctx context.Context, nodeID string) error
 
-	// DeleteNodes atomically deletes the semantic nodes identified by nodeIDs.
+	// DeleteNodes atomically deletes the complete semantic subtrees rooted at nodeIDs,
+	// then removes every remaining node that neither contains changes nor leads to a node
+	// containing them. Absent identifiers are ignored; an empty result removes the root.
 	DeleteNodes(ctx context.Context, nodeIDs []string) error
 }

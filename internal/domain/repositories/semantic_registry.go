@@ -6,8 +6,8 @@ import (
 	"poc/internal/domain/models"
 )
 
-// SemanticRegistryRepository provides read-only access to the semantic registry.
-type SemanticRegistryRepository interface {
+// SemanticRegistry provides read-only access to the semantic registry.
+type SemanticRegistry interface {
 	// GetRegistry returns the complete semantic registry.
 	GetRegistry(ctx context.Context) (models.SemanticRegistry, error)
 
