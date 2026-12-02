@@ -2,20 +2,21 @@ package container
 
 import (
 	"poc/internal/data/coders/semantic"
-	data_repositories "poc/internal/data/repositories"
-	domain_repositories "poc/internal/domain/repositories"
+	"poc/internal/data/repositories/conversation"
+	"poc/internal/data/repositories/graph"
+	"poc/internal/domain/repositories"
 )
 
 // Transient
 
-func (c *Composition) MakeSemanticGraphRepository() domain_repositories.SemanticGraph {
-	return data_repositories.SemanticGraph{
+func (c *Composition) MakeSemanticGraphRepository() repositories.SemanticGraph {
+	return graph.Repository{
 		Container: c,
 	}
 }
 
-func (c *Composition) MakeConversationRepository() domain_repositories.Conversation {
-	return data_repositories.Conversation{
+func (c *Composition) MakeConversationRepository() repositories.Conversation {
+	return conversation.Repository{
 		Container: c,
 	}
 }

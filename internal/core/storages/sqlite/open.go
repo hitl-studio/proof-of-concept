@@ -14,10 +14,6 @@ const (
 	busyTimeout = 3000
 )
 
-type DB struct {
-	*sql.DB
-}
-
 func Open(ctx context.Context, path string) (*DB, error) {
 	dsn := createDataSourceName(path)
 

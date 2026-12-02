@@ -1,10 +1,10 @@
 package container
 
 import (
-	domain_usecases "poc/internal/domain/usecases"
-	service_usecases "poc/internal/service/usecases"
+	"poc/internal/domain/usecases"
+	"poc/internal/service/usecases/project"
 )
 
-func (c *Composition) MakeInitProjectUseCase() domain_usecases.InitProject {
-	return service_usecases.InitProject{}
+func (c *Composition) MakeInitProjectUseCase() usecases.InitProject {
+	return project.UseCase{}
 }

@@ -23,7 +23,7 @@ func (c *Composition) MakeFileManager() *fs.Manager {
 		return c.fileSystem
 	}
 
-	c.fileSystem = fs.New()
+	c.fileSystem = &fs.Manager{}
 	return c.fileSystem
 }
 
@@ -87,13 +87,13 @@ func (c *Composition) MakeSQLiteGraphStorage(ctx context.Context, path string) (
 	}
 
 	absolutePath = filepath.Clean(absolutePath)
-	storage, err := graph.Open(ctx, absolutePath)
+	storage, err := c.MakeSQLiteStorage(ctx, path)
 
 	if err != nil {
 		return nil, err
 	}
 
-	return storage, nil
+	return &graph.DB{DB: storage}, nil
 }
 
 func (c *Composition) MakeSQLiteStorage(ctx context.Context, path string) (*sqlite.DB, error) {

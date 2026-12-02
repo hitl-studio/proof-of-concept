@@ -2,16 +2,12 @@ package fs
 
 import (
 	"fmt"
-	io "io/fs"
+	"io/fs"
 	"os"
 	"path/filepath"
 )
 
 type Manager struct{}
-
-func New() *Manager {
-	return &Manager{}
-}
 
 func (m *Manager) CurrentDirectory() (string, error) {
 	return os.Getwd()
@@ -19,7 +15,7 @@ func (m *Manager) CurrentDirectory() (string, error) {
 
 func (m *Manager) CreateDirectoryInCwd(
 	relativePath string,
-	permisson io.FileMode,
+	permisson fs.FileMode,
 ) (string, error) {
 	currentDirectory, err := m.CurrentDirectory()
 
@@ -36,15 +32,15 @@ func (m *Manager) CreateDirectoryInCwd(
 	return directory, nil
 }
 
-func (m *Manager) CreateDirectory(path string, permissions io.FileMode) error {
+func (m *Manager) CreateDirectory(path string, permissions fs.FileMode) error {
 	return os.MkdirAll(path, permissions)
 }
 
-func (m *Manager) Info(path string) (io.FileInfo, error) {
+func (m *Manager) Info(path string) (fs.FileInfo, error) {
 	return os.Stat(path)
 }
 
-func (m *Manager) ListDirectory(path string) ([]io.DirEntry, error) {
+func (m *Manager) ListDirectory(path string) ([]fs.DirEntry, error) {
 	return os.ReadDir(path)
 }
 
@@ -52,7 +48,7 @@ func (m *Manager) ReadFile(path string) ([]byte, error) {
 	return os.ReadFile(path)
 }
 
-func (m *Manager) WriteFile(path string, content []byte, permissions io.FileMode) error {
+func (m *Manager) WriteFile(path string, content []byte, permissions fs.FileMode) error {
 	return os.WriteFile(path, content, permissions)
 }
 
