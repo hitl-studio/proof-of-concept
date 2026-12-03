@@ -15,17 +15,17 @@ func (m *Manager) CurrentDirectory() (string, error) {
 
 func (m *Manager) CreateDirectoryInCwd(
 	relativePath string,
-	permisson fs.FileMode,
+	permissions fs.FileMode,
 ) (string, error) {
-	currentDirectory, err := m.CurrentDirectory()
 
+	currentDirectory, err := m.CurrentDirectory()
 	if err != nil {
 		return "", fmt.Errorf("get current directory: %w", err)
 	}
 
 	directory := filepath.Join(currentDirectory, relativePath)
 
-	if err := m.CreateDirectory(directory, permisson); err != nil {
+	if err := m.CreateDirectory(directory, permissions); err != nil {
 		return "", fmt.Errorf("create directory: %w", err)
 	}
 

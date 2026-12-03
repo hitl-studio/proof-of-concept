@@ -5,15 +5,8 @@ import (
 	"fmt"
 	"path/filepath"
 	"poc/internal/core/fs"
+	"poc/internal/core/storages/file"
 	"poc/internal/core/storages/sqlite"
-	"poc/internal/data/storages/graph"
-)
-
-const (
-	stateDirectoryName      = ".hitl"
-	conversationStorageName = "conversation.db"
-	graphStorageName        = "graph.db"
-	graphStorageSchemaPath  = "schemas/semantic_graph.sql"
 )
 
 // Scope
@@ -27,76 +20,47 @@ func (c *Composition) MakeFileManager() *fs.Manager {
 	return c.fileSystem
 }
 
-func (c *Composition) MakeConversationStorage(ctx context.Context) (*sqlite.DB, error) {
-	if c.conversationStorage != nil {
-		return c.conversationStorage, nil
-	}
+// Transient
+
+func (c *Composition) MakeFileStorage(
+	directoryName string,
+	storageName string,
+) (*file.Storage, error) {
 
 	fs := c.MakeFileManager()
-	path, err := fs.CreateDirectoryInCwd(stateDirectoryName, 0o700)
+	path, err := fs.CreateDirectoryInCwd(directoryName, 0o700)
 
 	if err != nil {
 		return nil, fmt.Errorf("create directory in cwd: %w", err)
 	}
 
-	path = filepath.Join(path, conversationStorageName)
+	path = filepath.Join(path, storageName)
+	absolutePath, err := filepath.Abs(path)
 
-	c.conversationStorage, err = c.MakeSQLiteStorage(ctx, path)
-	if err != nil {
-		return nil, fmt.Errorf("make sqlite storage: %w", err)
-	}
-
-	return c.conversationStorage, nil
-}
-
-func (c *Composition) MakeGraphStorage(ctx context.Context) (*graph.DB, error) {
-	if c.graphStorage != nil {
-		return c.graphStorage, nil
-	}
-
-	fs := c.MakeFileManager()
-	path, err := fs.CreateDirectoryInCwd(stateDirectoryName, 0o700)
+	storage, err := file.Open(c, absolutePath, 0o700)
 
 	if err != nil {
-		return nil, fmt.Errorf("create directory in cwd: %w", err)
+		return nil, fmt.Errorf("open file storage: %w", err)
 	}
 
-	path = filepath.Join(path, graphStorageName)
-	storage, err := c.MakeSQLiteGraphStorage(ctx, path)
-
-	if err != nil {
-		return nil, fmt.Errorf("make sqlite storage: %w", err)
-	}
-
-	if err := storage.ApplySchema(ctx, graphStorageSchemaPath); err != nil {
-		_ = storage.Close()
-		return nil, fmt.Errorf("apply graph storage schema: %w", err)
-	}
-
-	c.graphStorage = storage
 	return storage, nil
 }
 
-// Transient
+func (c *Composition) MakeSQLiteStorage(
+	ctx context.Context,
+	directoryName string,
+	storageName string,
+	schemaPath string,
+) (*sqlite.DB, error) {
 
-func (c *Composition) MakeSQLiteGraphStorage(ctx context.Context, path string) (*graph.DB, error) {
-	absolutePath, err := filepath.Abs(path)
-
-	if err != nil {
-		return nil, fmt.Errorf("resolve sqlite path: %w", err)
-	}
-
-	absolutePath = filepath.Clean(absolutePath)
-	storage, err := c.MakeSQLiteStorage(ctx, path)
+	fs := c.MakeFileManager()
+	path, err := fs.CreateDirectoryInCwd(directoryName, 0o700)
 
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("create directory in cwd: %w", err)
 	}
 
-	return &graph.DB{DB: storage}, nil
-}
-
-func (c *Composition) MakeSQLiteStorage(ctx context.Context, path string) (*sqlite.DB, error) {
+	path = filepath.Join(path, storageName)
 	absolutePath, err := filepath.Abs(path)
 
 	if err != nil {
@@ -107,7 +71,12 @@ func (c *Composition) MakeSQLiteStorage(ctx context.Context, path string) (*sqli
 	storage, err := sqlite.Open(ctx, absolutePath)
 
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("open sqlite file: %w", err)
+	}
+
+	if err := storage.ApplySchema(ctx, schemaPath); err != nil {
+		_ = storage.Close()
+		return nil, fmt.Errorf("apply conversation storage schema: %w", err)
 	}
 
 	return storage, nil

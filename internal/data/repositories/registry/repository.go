@@ -1,23 +1,15 @@
 package registry
 
 import (
-	"context"
-	"poc/internal/core/fs"
-	"poc/internal/domain/models"
+	"poc/internal/data/mappers"
+	"poc/internal/data/storages"
 )
 
 type Container interface {
-	MakeFileManager() *fs.Manager
+	MakeRegistryStorage() (*storages.SemanticRegistry, error)
+	MakeSemanticRegistryMapper() mappers.SemanticRegistry
 }
 
 type Repository struct {
 	Container Container
-}
-
-func (r Repository) GetRegistry(ctx context.Context) (models.SemanticRegistry, error) {
-	return models.SemanticRegistry{}, nil
-}
-
-func (r Repository) GetContext(ctx context.Context, path string) (models.SemanticContext, error) {
-	return models.SemanticContext{}, nil
 }

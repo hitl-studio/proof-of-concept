@@ -6,8 +6,8 @@ import (
 	"poc/internal/domain/models"
 )
 
-// GetVirtualTreeUseCase provides virtual trees for semantic nodes.
-type GetVirtualTreeUseCase interface {
+// GetVirtualTree provides virtual trees for semantic nodes.
+type GetVirtualTree interface {
 	// GetForNode returns a virtual tree formed from the direct changes of a node.
 	GetForNode(ctx context.Context, nodeID string) (models.VirtualTree, error)
 

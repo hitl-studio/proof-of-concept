@@ -1,12 +1,19 @@
 package project
 
 import (
-	"context"
-	"poc/internal/domain/models"
+	"poc/internal/core/fs"
+	"poc/internal/domain/repositories"
+	"poc/internal/domain/usecases"
 )
 
-type UseCase struct{}
+type Container interface {
+	MakeFileManager() *fs.Manager
+	MakeConversationRepository() repositories.Conversation
+	MakeSemanticRegistryRepository() repositories.SemanticRegistry
+	MakeSemanticGraphRepository() repositories.SemanticGraph
+	MakeGetVirtualTreeUseCase() usecases.GetVirtualTree
+}
 
-func (u UseCase) Init(ctx context.Context) (models.Project, error) {
-	return models.Project{}, nil
+type UseCase struct {
+	Container Container
 }

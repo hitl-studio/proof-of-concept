@@ -2,8 +2,7 @@ package container
 
 import (
 	"poc/internal/core/fs"
-	"poc/internal/core/storages/sqlite"
-	"poc/internal/data/storages/graph"
+	"poc/internal/data/storages"
 	"poc/internal/presentation/app"
 
 	tea "charm.land/bubbletea/v2"
@@ -12,8 +11,9 @@ import (
 type Composition struct {
 	program             *tea.Program
 	fileSystem          *fs.Manager
-	graphStorage        *graph.DB
-	conversationStorage *sqlite.DB
+	graphStorage        *storages.SematicGraph
+	conversationStorage *storages.Conversation
+	registryStorage     *storages.SemanticRegistry
 }
 
 func New() *Composition {
