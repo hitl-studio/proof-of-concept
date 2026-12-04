@@ -27,6 +27,22 @@ type SemanticGraph interface {
 	// error when the node is absent and never creates a new semantic node.
 	UpdateNode(ctx context.Context, node models.SemanticNode) error
 
+	// SaveNodeState idempotently adds a state to an existing semantic node.
+	// It returns an error when the node is absent.
+	SaveNodeState(
+		ctx context.Context,
+		nodeID string,
+		state models.SemanticNodeStateType,
+	) error
+
+	// DeleteNodeState idempotently removes a state from an existing semantic node.
+	// It returns an error when the node is absent.
+	DeleteNodeState(
+		ctx context.Context,
+		nodeID string,
+		state models.SemanticNodeStateType,
+	) error
+
 	// SaveNodes atomically replaces existing nodes and creates new nodes. New nodes must
 	// be connected through child relations supplied by nodes in the same collection.
 	// The operation does not create or replace the graph root.

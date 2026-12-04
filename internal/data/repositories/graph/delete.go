@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"slices"
 
 	"poc/internal/data/entities"
 	"poc/internal/domain/models"
@@ -32,6 +33,39 @@ func (r Repository) DeleteGraph(ctx context.Context) error {
 		return nil
 	}); err != nil {
 		return fmt.Errorf("delete semantic graph: %w", err)
+	}
+
+	return nil
+}
+
+func (r Repository) DeleteNodeState(
+	ctx context.Context,
+	nodeID string,
+	state models.SemanticNodeStateType,
+) error {
+
+	// 0. Load the complete semantic node representation.
+	node, err := r.GetNode(ctx, nodeID)
+	if err != nil {
+		return fmt.Errorf("get semantic node %q: %w", nodeID, err)
+	}
+
+	// 1. Treat an absent state as a successful no-op.
+	if !slices.Contains(node.States, state) {
+		return nil
+	}
+
+	// 2. Remove every occurrence of the state without changing the remaining order.
+	node.States = slices.DeleteFunc(
+		node.States,
+		func(nodeState models.SemanticNodeStateType) bool {
+			return nodeState == state
+		},
+	)
+
+	// 3. Persist the updated semantic node representation.
+	if err := r.UpdateNode(ctx, node); err != nil {
+		return fmt.Errorf("delete semantic node %q state %q: %w", nodeID, state, err)
 	}
 
 	return nil

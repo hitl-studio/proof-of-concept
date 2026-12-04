@@ -3,7 +3,7 @@ package usecases
 import "context"
 
 // ChangeSemanticNodeStateUseCase changes the interactive state of semantic nodes.
-type ChangeSemanticNodeStateUseCase interface {
+type ChangeSemanticNodeState interface {
 	// Select marks a node as selected.
 	Select(ctx context.Context, nodeID string) error
 

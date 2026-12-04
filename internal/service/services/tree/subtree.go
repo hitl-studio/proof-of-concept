@@ -3,6 +3,7 @@ package tree
 import (
 	"fmt"
 	"poc/internal/domain/models"
+	"slices"
 )
 
 func collectSubtree(
@@ -74,11 +75,5 @@ func collectSubtree(
 }
 
 func hasNodeState(node models.SemanticNode, state models.SemanticNodeStateType) bool {
-	for _, nodeState := range node.States {
-		if nodeState == state {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(node.States, state)
 }

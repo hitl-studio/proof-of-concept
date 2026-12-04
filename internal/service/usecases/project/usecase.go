@@ -8,9 +8,9 @@ import (
 
 type Container interface {
 	MakeFileManager() *fs.Manager
-	MakeConversationRepository() repositories.Conversation
 	MakeSemanticRegistryRepository() repositories.SemanticRegistry
 	MakeSemanticGraphRepository() repositories.SemanticGraph
+	MakeGetConversationUseCase() usecases.GetConversation
 	MakeGetVirtualTreeUseCase() usecases.GetVirtualTree
 }
 

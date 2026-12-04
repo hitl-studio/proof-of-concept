@@ -14,7 +14,7 @@ func (uc UseCase) Init(ctx context.Context) (models.Project, error) {
 	}
 
 	// 1. Restore the persisted conversation.
-	conversation, err := uc.Container.MakeConversationRepository().GetConversation(ctx)
+	conversation, err := uc.Container.MakeGetConversationUseCase().Get(ctx)
 	if err != nil {
 		return models.Project{}, fmt.Errorf("get project conversation: %w", err)
 	}

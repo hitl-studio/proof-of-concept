@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"slices"
 
 	"poc/internal/data/entities"
 	"poc/internal/domain/models"
@@ -53,6 +54,34 @@ func (r Repository) SaveGraph(ctx context.Context, graph models.SemanticGraph) e
 		return nil
 	}); err != nil {
 		return fmt.Errorf("save semantic graph: %w", err)
+	}
+
+	return nil
+}
+
+func (r Repository) SaveNodeState(
+	ctx context.Context,
+	nodeID string,
+	state models.SemanticNodeStateType,
+) error {
+
+	// 0. Load the complete semantic node representation.
+	node, err := r.GetNode(ctx, nodeID)
+	if err != nil {
+		return fmt.Errorf("get semantic node %q: %w", nodeID, err)
+	}
+
+	// 1. Treat an already persisted state as a successful no-op.
+	if slices.Contains(node.States, state) {
+		return nil
+	}
+
+	// 2. Append the new state without changing the existing state order.
+	node.States = append(node.States, state)
+
+	// 3. Persist the updated semantic node representation.
+	if err := r.UpdateNode(ctx, node); err != nil {
+		return fmt.Errorf("save semantic node %q state %q: %w", nodeID, state, err)
 	}
 
 	return nil

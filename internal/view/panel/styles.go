@@ -11,7 +11,7 @@ type Styles struct {
 
 func defaultStyles() Styles {
 	base := lip.NewStyle().BorderStyle(lip.RoundedBorder())
-	regular := base.BorderForeground(lip.Color("238"))
+	regular := base.BorderForeground(lip.Color("242"))
 	focused := base.BorderForeground(lip.Color("63"))
 
 	return Styles{
