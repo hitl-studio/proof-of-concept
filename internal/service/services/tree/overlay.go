@@ -1,5 +1,7 @@
 package tree
 
+// TODO: [akarataev] extract an overlay to new package
+
 type overlay struct {
 	files map[string]*fileState
 }

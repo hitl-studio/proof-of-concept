@@ -1,17 +1,20 @@
 package root
 
 import (
-	"fmt"
-	"os"
+	"context"
 	"poc/internal/composition/container"
 )
 
-func RunApplication() {
-	composition := container.New()
+func RunApplication() error {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	composition := container.New(ctx)
 	program := composition.MakeProgram()
 
 	if _, err := program.Run(); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		return err
 	}
+
+	return nil
 }

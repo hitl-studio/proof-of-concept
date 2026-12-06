@@ -7,7 +7,7 @@ import (
 )
 
 // SendMessageUseCase sends a user message and observes the resulting messages.
-type SendMessageUseCase interface {
+type SendMessage interface {
 	// Send returns a stream of current message states for one conversation turn.
 	Send(ctx context.Context, content string) (<-chan models.Message, error)
 }

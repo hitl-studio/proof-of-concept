@@ -9,6 +9,20 @@ import (
 	"poc/internal/service/usecases/tree"
 )
 
+// Scope
+
+func (c *Composition) MakeConversationService() *services.Conversation {
+	if c.conversationService != nil {
+		return c.conversationService
+	}
+
+	c.conversationService = &services.Conversation{
+		Container: c,
+	}
+
+	return c.conversationService
+}
+
 // Transient
 
 func (c *Composition) MakeVirtualTreeService() services.VirtualTree {
@@ -25,6 +39,12 @@ func (c *Composition) MakeSemanticGraphService() services.SemanticGraph {
 
 func (c *Composition) MakeChangeSemanticNodeStateUseCase() usecases.ChangeSemanticNodeState {
 	return graph.UseCase{
+		Container: c,
+	}
+}
+
+func (c *Composition) MakeSendMessageUseCase() usecases.SendMessage {
+	return conversation.UseCase{
 		Container: c,
 	}
 }

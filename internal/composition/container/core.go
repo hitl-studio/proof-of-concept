@@ -3,10 +3,23 @@ package container
 import (
 	"context"
 	"fmt"
+	"os"
 	"path/filepath"
+
+	client "github.com/caelis-labs/acp-go-sdk"
+	"github.com/caelis-labs/acp-go-sdk/transport/stdio"
+
+	"poc/internal/core/acp"
 	"poc/internal/core/fs"
 	"poc/internal/core/storages/file"
 	"poc/internal/core/storages/sqlite"
+)
+
+const (
+	acpAgentExecutablePath = "/opt/homebrew/bin/codex-acp"
+	codexExecutablePath    = "/opt/homebrew/bin/codex"
+	acpClientName          = "poc"
+	acpClientVersion       = "0.0.0"
 )
 
 // Scope
@@ -18,6 +31,46 @@ func (c *Composition) MakeFileManager() *fs.Manager {
 
 	c.fileSystem = &fs.Manager{}
 	return c.fileSystem
+}
+
+func (c *Composition) MakeAcpClient() (*acp.Client, error) {
+	if c.acpClient != nil {
+		return c.acpClient, nil
+	}
+
+	projectRoot, err := c.MakeFileManager().CurrentDirectory()
+	if err != nil {
+		return nil, fmt.Errorf("get project root: %w", err)
+	}
+
+	config := acp.Config{
+		Command: stdio.Command{
+			Executable: acpAgentExecutablePath,
+			Dir:        projectRoot,
+			Env: append(
+				os.Environ(),
+				"CODEX_PATH="+codexExecutablePath,
+			),
+			Stderr: os.Stderr,
+		},
+		ClientInfo: &client.Implementation{
+			Name:    acpClientName,
+			Version: acpClientVersion,
+		},
+		MCPServers: []client.McpServer{},
+	}
+
+	client, err := acp.StartClient(
+		c.appContext,
+		c,
+		config,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("start acp client: %w", err)
+	}
+
+	c.acpClient = client
+	return c.acpClient, nil
 }
 
 // Transient
