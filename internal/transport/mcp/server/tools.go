@@ -3,6 +3,9 @@ package server
 import "github.com/modelcontextprotocol/go-sdk/mcp"
 
 func (r Router) RegisterTools(server *mcp.Server) {
+	readOnly := true
+	nonDestructive := false
+
 	registryController := r.Container.MakeMcpRegistryController()
 
 	mcp.AddTool(
@@ -11,6 +14,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 			Name: "get_semantic_registry",
 			Description: "Return the semantic registry that defines the semantic " +
 				"paths available when constructing the semantic workspace.",
+			Annotations: &mcp.ToolAnnotations{ReadOnlyHint: readOnly},
 		},
 		registryController.Get,
 	)
@@ -23,6 +27,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 			Name: "list_files",
 			Description: "List the direct children of a project directory. " +
 				"Paths are relative to the project root; omit path to list the root.",
+			Annotations: &mcp.ToolAnnotations{ReadOnlyHint: readOnly},
 		},
 		projectController.List,
 	)
@@ -33,6 +38,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 			Name: "search",
 			Description: "Search project text files for literal case-sensitive text. " +
 				"The search path is relative to the project root and defaults to the root.",
+			Annotations: &mcp.ToolAnnotations{ReadOnlyHint: readOnly},
 		},
 		projectController.Search,
 	)
@@ -42,6 +48,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 		&mcp.Tool{
 			Name:        "read_file",
 			Description: "Read a UTF-8 text file using a path relative to the project root.",
+			Annotations: &mcp.ToolAnnotations{ReadOnlyHint: readOnly},
 		},
 		projectController.Read,
 	)
@@ -55,6 +62,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 			Description: "Return a compact view of the current semantic workspace. " +
 				"The response includes semantic node and change identifiers but omits " +
 				"file contents and update chunk lines.",
+			Annotations: &mcp.ToolAnnotations{ReadOnlyHint: readOnly},
 		},
 		graphController.GetWorkspace,
 	)
@@ -65,6 +73,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 			Name: "get_semantic_changes",
 			Description: "Return complete semantic changes for the requested change " +
 				"identifiers, including file contents and update chunks.",
+			Annotations: &mcp.ToolAnnotations{ReadOnlyHint: readOnly},
 		},
 		graphController.GetChanges,
 	)
@@ -75,6 +84,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 			Name: "create_semantic_workspace",
 			Description: "Create the initial semantic workspace when it is empty. " +
 				"The server assigns node and change identifiers and returns the created tree.",
+			Annotations: &mcp.ToolAnnotations{DestructiveHint: &nonDestructive},
 		},
 		graphController.CreateWorkspace,
 	)
@@ -85,6 +95,7 @@ func (r Router) RegisterTools(server *mcp.Server) {
 			Name: "append_semantic_subtrees",
 			Description: "Append new semantic subtrees to an existing parent node. " +
 				"The server assigns identifiers and returns only the appended fragments.",
+			Annotations: &mcp.ToolAnnotations{DestructiveHint: &nonDestructive},
 		},
 		graphController.AppendSubtrees,
 	)

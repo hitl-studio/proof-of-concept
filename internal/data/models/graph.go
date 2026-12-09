@@ -22,9 +22,14 @@ type DeleteSemanticSubtreesInput struct {
 }
 
 type SemanticSubtree struct {
-	Type     string            `json:"type" jsonschema:"Semantic type of the node."`
-	Changes  []SemanticChange  `json:"changes,omitempty" jsonschema:"File changes directly owned by the node."`
-	Children []SemanticSubtree `json:"children,omitempty" jsonschema:"Nested semantic child nodes."`
+	Nodes []SemanticSubtreeNode `json:"nodes" jsonschema:"Flat list of nodes forming one semantic subtree."`
+}
+
+type SemanticSubtreeNode struct {
+	Reference       string           `json:"ref" jsonschema:"Request-local node reference used only to connect this subtree."`
+	ParentReference string           `json:"parent_ref,omitempty" jsonschema:"Request-local parent reference. Omit it for the single subtree root."`
+	Type            string           `json:"type" jsonschema:"Semantic type of the node."`
+	Changes         []SemanticChange `json:"changes,omitempty" jsonschema:"File changes directly owned by the node."`
 }
 
 type SemanticNodeContent struct {
