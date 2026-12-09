@@ -8,11 +8,47 @@ import (
 	"poc/internal/domain/models"
 )
 
-func (s Service) SetExclusiveNodeState(
+func (s *Service) AddNodeState(
 	ctx context.Context,
 	nodeID string,
 	state models.SemanticNodeStateType,
 ) error {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+
+	if err := s.Container.
+		MakeSemanticGraphRepository().
+		SaveNodeState(ctx, nodeID, state); err != nil {
+		return fmt.Errorf("add semantic node %q state %q: %w", nodeID, state, err)
+	}
+
+	return s.publishWorkspace()
+}
+
+func (s *Service) RemoveNodeState(
+	ctx context.Context,
+	nodeID string,
+	state models.SemanticNodeStateType,
+) error {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+
+	if err := s.Container.
+		MakeSemanticGraphRepository().
+		DeleteNodeState(ctx, nodeID, state); err != nil {
+		return fmt.Errorf("remove semantic node %q state %q: %w", nodeID, state, err)
+	}
+
+	return s.publishWorkspace()
+}
+
+func (s *Service) SetExclusiveNodeState(
+	ctx context.Context,
+	nodeID string,
+	state models.SemanticNodeStateType,
+) error {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
 
 	repository := s.Container.MakeSemanticGraphRepository()
 	graph, err := repository.GetGraph(ctx)
@@ -50,10 +86,10 @@ func (s Service) SetExclusiveNodeState(
 		return fmt.Errorf("save exclusive semantic node state %q: %w", state, err)
 	}
 
-	return nil
+	return s.publishWorkspace()
 }
 
-func (s Service) HasEffectiveNodeState(
+func (s *Service) HasEffectiveNodeState(
 	ctx context.Context,
 	nodeID string,
 	state models.SemanticNodeStateType,
@@ -101,7 +137,10 @@ func (s Service) HasEffectiveNodeState(
 	return false, nil
 }
 
-func (s Service) DetachSubtree(ctx context.Context, nodeID string) error {
+func (s *Service) DetachSubtree(ctx context.Context, nodeID string) error {
+	s.mutex.Lock()
+	defer s.mutex.Unlock()
+
 	repository := s.Container.MakeSemanticGraphRepository()
 	graph, err := repository.GetGraph(ctx)
 	if err != nil {
@@ -163,7 +202,7 @@ func (s Service) DetachSubtree(ctx context.Context, nodeID string) error {
 		return fmt.Errorf("detach semantic subtree: %w", err)
 	}
 
-	return nil
+	return s.publishWorkspace()
 }
 
 func createIndex(graph models.SemanticGraph) (map[string]int, error) {

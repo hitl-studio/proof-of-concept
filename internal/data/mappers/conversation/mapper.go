@@ -1,13 +1,13 @@
-package mappers
+package conversation
 
 import (
 	"poc/internal/data/entities"
 	"poc/internal/domain/models"
 )
 
-type Conversation struct{}
+type Mapper struct{}
 
-func (c Conversation) ToDomain(conversation entities.Conversation) models.Conversation {
+func (m Mapper) ToDomain(conversation entities.Conversation) models.Conversation {
 	messages := make([]models.Message, 0, len(conversation.Messages))
 	for _, message := range conversation.Messages {
 		messages = append(messages, models.Message{
@@ -21,7 +21,7 @@ func (c Conversation) ToDomain(conversation entities.Conversation) models.Conver
 	return models.Conversation{Messages: messages}
 }
 
-func (c Conversation) ToEntity(message models.Message) entities.Message {
+func (m Mapper) ToEntity(message models.Message) entities.Message {
 	return entities.Message{
 		ID:      message.ID,
 		Author:  string(message.Author),

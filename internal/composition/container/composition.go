@@ -4,6 +4,7 @@ import (
 	"context"
 	"poc/internal/core/acp"
 	"poc/internal/core/fs"
+	"poc/internal/core/mcp"
 	"poc/internal/data/storages"
 	"poc/internal/presentation/app"
 	"poc/internal/service/services"
@@ -12,14 +13,17 @@ import (
 )
 
 type Composition struct {
-	appContext          context.Context
-	program             *tea.Program
-	fileSystem          *fs.Manager
-	graphStorage        *storages.SematicGraph
-	conversationStorage *storages.Conversation
-	registryStorage     *storages.SemanticRegistry
-	acpClient           *acp.Client
-	conversationService *services.Conversation
+	appContext           context.Context
+	program              *tea.Program
+	fileSystem           *fs.Manager
+	graphStorage         *storages.SematicGraph
+	conversationStorage  *storages.Conversation
+	registryStorage      *storages.SemanticRegistry
+	acpClient            *acp.Client
+	mcpServer            *mcp.Server
+	conversationService  *services.Conversation
+	semanticGraphService *services.SemanticGraph
+	projectService       *services.Project
 }
 
 func New(ctx context.Context) *Composition {

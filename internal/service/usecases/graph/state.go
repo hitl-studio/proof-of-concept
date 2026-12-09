@@ -45,7 +45,7 @@ func (uc UseCase) Focus(ctx context.Context, nodeID string) error {
 }
 
 func (uc UseCase) Unfocus(ctx context.Context, nodeID string) error {
-	return uc.Container.MakeSemanticGraphRepository().DeleteNodeState(
+	return uc.Container.MakeSemanticGraphService().RemoveNodeState(
 		ctx,
 		nodeID,
 		models.SemanticNodeStateFocused,
@@ -53,7 +53,7 @@ func (uc UseCase) Unfocus(ctx context.Context, nodeID string) error {
 }
 
 func (uc UseCase) Expand(ctx context.Context, nodeID string) error {
-	return uc.Container.MakeSemanticGraphRepository().SaveNodeState(
+	return uc.Container.MakeSemanticGraphService().AddNodeState(
 		ctx,
 		nodeID,
 		models.SemanticNodeStateExpanded,
@@ -61,7 +61,7 @@ func (uc UseCase) Expand(ctx context.Context, nodeID string) error {
 }
 
 func (uc UseCase) Collapse(ctx context.Context, nodeID string) error {
-	return uc.Container.MakeSemanticGraphRepository().DeleteNodeState(
+	return uc.Container.MakeSemanticGraphService().RemoveNodeState(
 		ctx,
 		nodeID,
 		models.SemanticNodeStateExpanded,
@@ -73,7 +73,7 @@ func (uc UseCase) Detach(ctx context.Context, nodeID string) error {
 }
 
 func (uc UseCase) Attach(ctx context.Context, nodeID string) error {
-	return uc.Container.MakeSemanticGraphRepository().DeleteNodeState(
+	return uc.Container.MakeSemanticGraphService().RemoveNodeState(
 		ctx,
 		nodeID,
 		models.SemanticNodeStateDetached,
@@ -81,7 +81,7 @@ func (uc UseCase) Attach(ctx context.Context, nodeID string) error {
 }
 
 func (uc UseCase) Freeze(ctx context.Context, nodeID string) error {
-	return uc.Container.MakeSemanticGraphRepository().SaveNodeState(
+	return uc.Container.MakeSemanticGraphService().AddNodeState(
 		ctx,
 		nodeID,
 		models.SemanticNodeStateFrozen,
@@ -89,7 +89,7 @@ func (uc UseCase) Freeze(ctx context.Context, nodeID string) error {
 }
 
 func (uc UseCase) Unfreeze(ctx context.Context, nodeID string) error {
-	return uc.Container.MakeSemanticGraphRepository().DeleteNodeState(
+	return uc.Container.MakeSemanticGraphService().RemoveNodeState(
 		ctx,
 		nodeID,
 		models.SemanticNodeStateFrozen,

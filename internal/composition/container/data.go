@@ -4,10 +4,11 @@ import (
 	"context"
 	"fmt"
 	"poc/internal/data/coders"
+	"poc/internal/data/formatters"
 	"poc/internal/data/mappers"
 	"poc/internal/data/repositories"
 	"poc/internal/data/storages"
-	I "poc/internal/domain/repositories"
+	domain "poc/internal/domain/repositories"
 )
 
 const (
@@ -77,19 +78,19 @@ func (c *Composition) MakeRegistryStorage() (*storages.SemanticRegistry, error) 
 
 // Transient
 
-func (c *Composition) MakeSemanticRegistryRepository() I.SemanticRegistry {
+func (c *Composition) MakeSemanticRegistryRepository() domain.SemanticRegistry {
 	return repositories.SemanticRegistry{
 		Container: c,
 	}
 }
 
-func (c *Composition) MakeSemanticGraphRepository() I.SemanticGraph {
+func (c *Composition) MakeSemanticGraphRepository() domain.SemanticGraph {
 	return repositories.SemanticGraph{
 		Container: c,
 	}
 }
 
-func (c *Composition) MakeConversationRepository() I.Conversation {
+func (c *Composition) MakeConversationRepository() domain.Conversation {
 	return repositories.Conversation{
 		Container: c,
 	}
@@ -99,10 +100,26 @@ func (c *Composition) MakeSemanticGraphCoder() coders.SemanticGraph {
 	return coders.SemanticGraph{}
 }
 
+func (c *Composition) MakeSemanticRegistryFormatter() formatters.SemanticRegistry {
+	return formatters.SemanticRegistry{}
+}
+
+func (c *Composition) MakeProjectFormatter() formatters.Project {
+	return formatters.Project{}
+}
+
+func (c *Composition) MakeSemanticGraphFormatter() formatters.SemanticGraph {
+	return formatters.SemanticGraph{}
+}
+
 func (c *Composition) MakeConversationMapper() mappers.Conversation {
 	return mappers.Conversation{}
 }
 
 func (c *Composition) MakeSemanticRegistryMapper() mappers.SemanticRegistry {
 	return mappers.SemanticRegistry{}
+}
+
+func (c *Composition) MakeSemanticGraphMapper() mappers.SemanticGraph {
+	return mappers.SemanticGraph{}
 }

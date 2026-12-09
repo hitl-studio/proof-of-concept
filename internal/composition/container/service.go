@@ -1,12 +1,22 @@
 package container
 
 import (
+	"fmt"
+
 	"poc/internal/domain/usecases"
 	"poc/internal/service/services"
+
 	"poc/internal/service/usecases/conversation"
 	"poc/internal/service/usecases/graph"
 	"poc/internal/service/usecases/project"
 	"poc/internal/service/usecases/tree"
+)
+
+const (
+	projectMaxTextFileSize      = 4 << 20
+	projectDefaultSearchResults = 100
+	projectMaximumSearchResults = 500
+	versionControlDirectoryName = ".git"
 )
 
 // Scope
@@ -23,6 +33,39 @@ func (c *Composition) MakeConversationService() *services.Conversation {
 	return c.conversationService
 }
 
+func (c *Composition) MakeSemanticGraphService() *services.SemanticGraph {
+	if c.semanticGraphService != nil {
+		return c.semanticGraphService
+	}
+
+	c.semanticGraphService = services.NewSemanticGraph(c.appContext, c)
+
+	return c.semanticGraphService
+}
+
+func (c *Composition) MakeProjectService() (*services.Project, error) {
+	if c.projectService != nil {
+		return c.projectService, nil
+	}
+
+	root, err := c.MakeFileManager().CurrentDirectory()
+	if err != nil {
+		return nil, fmt.Errorf("get project root: %w", err)
+	}
+
+	config := services.ProjectConfig{
+		ProjectStateDirectory: stateDirectoryName,
+		VersionControlFolder:  versionControlDirectoryName,
+	}
+	service, err := services.NewProject(c, config, root)
+	if err != nil {
+		return nil, fmt.Errorf("make project service: %w", err)
+	}
+
+	c.projectService = &service
+	return c.projectService, nil
+}
+
 // Transient
 
 func (c *Composition) MakeVirtualTreeService() services.VirtualTree {
@@ -31,13 +74,13 @@ func (c *Composition) MakeVirtualTreeService() services.VirtualTree {
 	}
 }
 
-func (c *Composition) MakeSemanticGraphService() services.SemanticGraph {
-	return services.SemanticGraph{
+func (c *Composition) MakeChangeSemanticNodeStateUseCase() usecases.ChangeSemanticNodeState {
+	return graph.UseCase{
 		Container: c,
 	}
 }
 
-func (c *Composition) MakeChangeSemanticNodeStateUseCase() usecases.ChangeSemanticNodeState {
+func (c *Composition) MakeGetSemanticGraphUseCase() usecases.GetSemanticGraphUseCase {
 	return graph.UseCase{
 		Container: c,
 	}

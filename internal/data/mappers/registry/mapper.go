@@ -1,4 +1,4 @@
-package mappers
+package registry
 
 import (
 	"sort"
@@ -7,9 +7,9 @@ import (
 	domain "poc/internal/domain/models"
 )
 
-type SemanticRegistry struct{}
+type Mapper struct{}
 
-func (SemanticRegistry) ToDomain(registry data.SemanticRegistry) domain.SemanticRegistry {
+func (m Mapper) ToDomain(registry data.SemanticRegistry) domain.SemanticRegistry {
 	paths := make([]string, 0, len(registry))
 	for path := range registry {
 		paths = append(paths, path)

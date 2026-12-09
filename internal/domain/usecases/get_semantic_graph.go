@@ -1,13 +1,9 @@
 package usecases
 
-import (
-	"context"
+import "poc/internal/domain/models"
 
-	"poc/internal/domain/models"
-)
-
-// GetSemanticGraphUseCase provides the current project semantic graph and its updates.
+// GetSemanticGraphUseCase provides subsequent project semantic graph states.
 type GetSemanticGraphUseCase interface {
-	// Get returns a stream containing the current graph followed by subsequent states.
-	Get(ctx context.Context) (<-chan models.SemanticGraph, error)
+	// Get returns the stream of semantic graph states produced after mutations.
+	Get() <-chan models.SemanticGraph
 }

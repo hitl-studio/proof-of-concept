@@ -43,7 +43,9 @@ func (s Service) build(
 	}
 
 	if len(updatedNodes) > 0 {
-		if err := s.Container.MakeSemanticGraphRepository().SaveNodes(ctx, updatedNodes); err != nil {
+		if err := s.Container.
+			MakeSemanticGraphService().
+			ReplaceNodeContents(ctx, updatedNodes); err != nil {
 			return models.VirtualTree{}, fmt.Errorf("save semantic node errors: %w", err)
 		}
 	}

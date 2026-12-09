@@ -6,12 +6,12 @@ import (
 
 	"poc/internal/core/fs"
 	"poc/internal/domain/models"
-	"poc/internal/domain/repositories"
+	"poc/internal/service/services/graph"
 )
 
 type Container interface {
 	MakeFileManager() *fs.Manager
-	MakeSemanticGraphRepository() repositories.SemanticGraph
+	MakeSemanticGraphService() *graph.Service
 }
 
 type Service struct {
@@ -23,7 +23,7 @@ func (s Service) BuildForNode(
 	nodeID string,
 ) (models.VirtualTree, error) {
 
-	node, err := s.Container.MakeSemanticGraphRepository().GetNode(ctx, nodeID)
+	node, err := s.Container.MakeSemanticGraphService().GetNode(ctx, nodeID)
 	if err != nil {
 		return models.VirtualTree{}, fmt.Errorf("get semantic node %q: %w", nodeID, err)
 	}
@@ -36,7 +36,7 @@ func (s Service) BuildForSubtree(
 	nodeID string,
 ) (models.VirtualTree, error) {
 
-	graph, err := s.Container.MakeSemanticGraphRepository().GetGraph(ctx)
+	graph, err := s.Container.MakeSemanticGraphService().GetWorkspace(ctx)
 	if err != nil {
 		return models.VirtualTree{}, fmt.Errorf("get semantic graph: %w", err)
 	}

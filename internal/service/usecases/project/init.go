@@ -26,8 +26,8 @@ func (uc UseCase) Init(ctx context.Context) (models.Project, error) {
 	}
 
 	// 3. Load the semantic graph to determine the root of the virtual tree.
-	semanticGraphRepository := uc.Container.MakeSemanticGraphRepository()
-	semanticGraph, err := semanticGraphRepository.GetGraph(ctx)
+	semanticGraphService := uc.Container.MakeSemanticGraphService()
+	semanticGraph, err := semanticGraphService.GetWorkspace(ctx)
 	if err != nil {
 		return models.Project{}, fmt.Errorf("get project semantic graph: %w", err)
 	}
@@ -43,7 +43,7 @@ func (uc UseCase) Init(ctx context.Context) (models.Project, error) {
 		}
 
 		// 5. Reload the graph because building the tree may update change errors.
-		semanticGraph, err = semanticGraphRepository.GetGraph(ctx)
+		semanticGraph, err = semanticGraphService.GetWorkspace(ctx)
 		if err != nil {
 			return models.Project{}, fmt.Errorf("refresh project semantic graph: %w", err)
 		}

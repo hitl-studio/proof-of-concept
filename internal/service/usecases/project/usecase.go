@@ -4,12 +4,13 @@ import (
 	"poc/internal/core/fs"
 	"poc/internal/domain/repositories"
 	"poc/internal/domain/usecases"
+	"poc/internal/service/services"
 )
 
 type Container interface {
 	MakeFileManager() *fs.Manager
 	MakeSemanticRegistryRepository() repositories.SemanticRegistry
-	MakeSemanticGraphRepository() repositories.SemanticGraph
+	MakeSemanticGraphService() *services.SemanticGraph
 	MakeGetConversationUseCase() usecases.GetConversation
 	MakeGetVirtualTreeUseCase() usecases.GetVirtualTree
 }
