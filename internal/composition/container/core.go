@@ -13,6 +13,7 @@ import (
 	"poc/internal/core/acp"
 	"poc/internal/core/fs"
 	"poc/internal/core/fs/tools"
+	"poc/internal/core/logger"
 	"poc/internal/core/mcp"
 	"poc/internal/core/storages/file"
 	"poc/internal/core/storages/sqlite"
@@ -21,6 +22,7 @@ import (
 const (
 	acpAgentExecutablePath = "/opt/homebrew/bin/codex-acp"
 	codexExecutablePath    = "/opt/homebrew/bin/codex"
+	loggerStorageName      = "system.log"
 	acpClientName          = "poc"
 	acpClientVersion       = "0.0.0"
 	mcpServerName          = "poc"
@@ -38,6 +40,31 @@ func (c *Composition) MakeFileManager() *fs.Manager {
 
 	c.fileSystem = &fs.Manager{}
 	return c.fileSystem
+}
+
+func (c *Composition) MakeLogger() (*logger.Component, error) {
+	if c.logger != nil {
+		return c.logger, nil
+	}
+
+	storage, err := c.MakeFileStorage(stateDirectoryName, loggerStorageName)
+	if err != nil {
+		return nil, fmt.Errorf("make logger file storage: %w", err)
+	}
+
+	component, err := logger.New(
+		c.appContext,
+		logger.Config{
+			Path:        storage.Path,
+			Permissions: storage.Permissions,
+		},
+	)
+	if err != nil {
+		return nil, fmt.Errorf("make logger: %w", err)
+	}
+
+	c.logger = component
+	return c.logger, nil
 }
 
 func (c *Composition) MakeMcpServer() (*mcp.Server, error) {

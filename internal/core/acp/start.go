@@ -26,11 +26,19 @@ func StartClient(
 		)
 	}
 
+	logger, err := container.MakeLogger()
+	if err != nil {
+		return nil, fmt.Errorf("make logger: %w", err)
+	}
+
+	connectionOptions := acp.DefaultConnectionOptions()
+	connectionOptions.Logger = logger.WithComponent("acp")
+
 	process, err := io.StartClient(
 		ctx,
 		container.MakeAcpRouter(),
 		config.Command,
-		acp.DefaultConnectionOptions(),
+		connectionOptions,
 	)
 	if err != nil {
 		return nil, fmt.Errorf("start acp client: %w", err)

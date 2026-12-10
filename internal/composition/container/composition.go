@@ -4,6 +4,7 @@ import (
 	"context"
 	"poc/internal/core/acp"
 	"poc/internal/core/fs"
+	"poc/internal/core/logger"
 	"poc/internal/core/mcp"
 	"poc/internal/data/storages"
 	"poc/internal/presentation/app"
@@ -16,6 +17,7 @@ type Composition struct {
 	appContext           context.Context
 	program              *tea.Program
 	fileSystem           *fs.Manager
+	logger               *logger.Component
 	graphStorage         *storages.SematicGraph
 	conversationStorage  *storages.Conversation
 	registryStorage      *storages.SemanticRegistry
