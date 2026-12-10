@@ -44,12 +44,12 @@ type SemanticChange struct {
 	Content         string            `json:"content,omitempty" jsonschema:"Complete file content used by an add operation."`
 	SourcePath      string            `json:"source_path,omitempty" jsonschema:"Project-relative source path used by a move operation."`
 	DestinationPath string            `json:"destination_path,omitempty" jsonschema:"Project-relative destination path used by a move operation."`
-	Chunks          []FileUpdateChunk `json:"chunks,omitempty" jsonschema:"Ordered update chunks used by an update operation."`
+	Chunks          []FileUpdateChunk `json:"chunks,omitempty" jsonschema:"Ordered update chunks applied sequentially to the current file content."`
 }
 
 type FileUpdateChunk struct {
-	Anchor      string   `json:"anchor,omitempty" jsonschema:"Line used to anchor the update chunk."`
-	OldLines    []string `json:"old_lines,omitempty" jsonschema:"Existing lines replaced by the chunk."`
+	Anchor      string   `json:"anchor,omitempty" jsonschema:"Optional existing line after which the search for old_lines starts. Do not include this line in old_lines."`
+	OldLines    []string `json:"old_lines,omitempty" jsonschema:"Contiguous existing lines replaced by the chunk. When anchor is provided, these lines must occur after it."`
 	NewLines    []string `json:"new_lines,omitempty" jsonschema:"Replacement lines inserted by the chunk."`
 	AtEndOfFile bool     `json:"at_end_of_file,omitempty" jsonschema:"Require the matched old lines to end at the end of the file."`
 }
