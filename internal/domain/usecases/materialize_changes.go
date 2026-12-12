@@ -4,9 +4,9 @@ import (
 	"context"
 )
 
-// MaterializeChangesUseCase transfers prepared changes from the semantic graph
+// MaterializeChanges transfers prepared changes from the semantic graph
 // to the current project on a best-effort basis.
-type MaterializeChangesUseCase interface {
+type MaterializeChanges interface {
 	// MaterializeNode materializes the direct changes of a node.
 	MaterializeNode(ctx context.Context, nodeID string) error
 

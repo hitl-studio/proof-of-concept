@@ -48,6 +48,15 @@ type SemanticGraph interface {
 	// The operation does not create or replace the graph root.
 	SaveNodes(ctx context.Context, nodes []models.SemanticNode) error
 
+	// DeleteChange deletes one change and its chunks, then prunes invalid nodes.
+	// Deleting an absent change has no effect.
+	DeleteChange(ctx context.Context, changeID string) error
+
+	// DeleteChanges atomically deletes the requested changes and their chunks, then
+	// removes every node that neither contains changes nor leads to a node containing
+	// them. Absent identifiers are ignored; an empty result removes the graph root.
+	DeleteChanges(ctx context.Context, changeIDs []string) error
+
 	// DeleteNode deletes a node with its complete semantic subtree, then removes every
 	// remaining node that neither contains changes nor leads to a node containing them.
 	// Deleting an absent node has no effect.

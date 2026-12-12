@@ -80,7 +80,7 @@ func (c *Composition) MakeChangeSemanticNodeStateUseCase() usecases.ChangeSemant
 	}
 }
 
-func (c *Composition) MakeGetSemanticGraphUseCase() usecases.GetSemanticGraphUseCase {
+func (c *Composition) MakeGetSemanticGraphUseCase() usecases.GetSemanticGraph {
 	return graph.UseCase{
 		Container: c,
 	}
@@ -100,6 +100,12 @@ func (c *Composition) MakeGetConversationUseCase() usecases.GetConversation {
 
 func (c *Composition) MakeGetVirtualTreeUseCase() usecases.GetVirtualTree {
 	return tree.UseCase{
+		Container: c,
+	}
+}
+
+func (c *Composition) MakeMaterializeChangesUseCase() usecases.MaterializeChanges {
+	return project.UseCase{
 		Container: c,
 	}
 }

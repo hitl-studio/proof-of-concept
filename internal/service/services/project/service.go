@@ -9,6 +9,13 @@ import (
 	"poc/internal/core/fs/tools"
 )
 
+const (
+	materializationSnapshotSuffix = ".new"
+	materializationBackupSuffix   = ".old"
+	materializationFileMode       = 0o644
+	materializationDirectoryMode  = 0o755
+)
+
 type Container interface {
 	MakeReadTool() tools.Read
 	MakeListTool() tools.List

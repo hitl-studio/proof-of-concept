@@ -23,7 +23,7 @@ func (s Service) ReadFile(
 		return models.TextFile{}, fmt.Errorf("normalize project file path: %w", err)
 	}
 
-	absolute, err := s.resolveExisting(relative)
+	absolute, err := s.resolveExistingProjectPath(relative)
 	if err != nil {
 		return models.TextFile{}, fmt.Errorf("resolve project file: %w", err)
 	}
@@ -56,7 +56,7 @@ func (s Service) ListDirectory(
 		return models.Directory{}, fmt.Errorf("normalize project directory path: %w", err)
 	}
 
-	absolute, err := s.resolveExisting(relative)
+	absolute, err := s.resolveExistingProjectPath(relative)
 	if err != nil {
 		return models.Directory{}, fmt.Errorf("resolve project directory: %w", err)
 	}
@@ -91,7 +91,7 @@ func (s Service) Search(
 		return models.SearchResult{}, fmt.Errorf("normalize project search path: %w", err)
 	}
 
-	absolute, err := s.resolveExisting(relative)
+	absolute, err := s.resolveExistingProjectPath(relative)
 	if err != nil {
 		return models.SearchResult{}, fmt.Errorf("resolve project search path: %w", err)
 	}

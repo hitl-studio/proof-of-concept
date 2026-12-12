@@ -9,6 +9,7 @@ import (
 
 type Container interface {
 	MakeFileManager() *fs.Manager
+	MakeProjectService() (*services.Project, error)
 	MakeSemanticRegistryRepository() repositories.SemanticRegistry
 	MakeSemanticGraphService() *services.SemanticGraph
 	MakeGetConversationUseCase() usecases.GetConversation
