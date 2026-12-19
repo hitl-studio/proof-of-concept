@@ -10,8 +10,14 @@ func RunApplication() error {
 	defer cancel()
 
 	composition := container.New(ctx)
-	program := composition.MakeProgram()
 
+	configurator := composition.MakeConfigurator()
+	configurator.ConfigureStyleProvider(ctx)
+
+	coordinator := composition.MakeAppCoordinator()
+	coordinator.Start()
+
+	program := composition.MakeProgram()
 	if _, err := program.Run(); err != nil {
 		return err
 	}

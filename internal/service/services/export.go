@@ -3,6 +3,7 @@ package services
 import (
 	"context"
 
+	"poc/internal/service/services/acp"
 	"poc/internal/service/services/conversation"
 	"poc/internal/service/services/graph"
 	"poc/internal/service/services/project"
@@ -14,6 +15,7 @@ type SemanticGraph = graph.Service
 type Conversation = conversation.Service
 type Project = project.Service
 type ProjectConfig = project.Config
+type ACP = acp.Service
 
 func NewSemanticGraph(
 	ctx context.Context,

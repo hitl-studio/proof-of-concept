@@ -76,6 +76,24 @@ func (c *Composition) MakeRegistryStorage() (*storages.SemanticRegistry, error) 
 	return c.registryStorage, nil
 }
 
+func (c *Composition) MakeSettingsStorage(ctx context.Context) (*storages.Settings, error) {
+	if c.settingsStorage != nil {
+		return c.settingsStorage, nil
+	}
+
+	storage, err := c.MakeKeyValueStorage(
+		ctx,
+		stateDirectoryName,
+		settingsStorageName,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("make key-value storage: %w", err)
+	}
+
+	c.settingsStorage = &storages.Settings{Storage: storage}
+	return c.settingsStorage, nil
+}
+
 // Transient
 
 func (c *Composition) MakeSemanticRegistryRepository() domain.SemanticRegistry {
@@ -96,8 +114,18 @@ func (c *Composition) MakeConversationRepository() domain.Conversation {
 	}
 }
 
+func (c *Composition) MakeSettingsRepository() domain.Settings {
+	return repositories.Settings{
+		Container: c,
+	}
+}
+
 func (c *Composition) MakeSemanticGraphCoder() coders.SemanticGraph {
 	return coders.SemanticGraph{}
+}
+
+func (c *Composition) MakeSettingsCoder() coders.Settings {
+	return coders.Settings{}
 }
 
 func (c *Composition) MakeSemanticRegistryFormatter() formatters.SemanticRegistry {
@@ -122,4 +150,12 @@ func (c *Composition) MakeSemanticRegistryMapper() mappers.SemanticRegistry {
 
 func (c *Composition) MakeSemanticGraphMapper() mappers.SemanticGraph {
 	return mappers.SemanticGraph{}
+}
+
+func (c *Composition) MakeSettingsMapper() mappers.Settings {
+	return mappers.Settings{}
+}
+
+func (c *Composition) MakeACPMapper() mappers.ACP {
+	return mappers.ACP{}
 }

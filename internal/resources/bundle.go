@@ -2,5 +2,5 @@ package resources
 
 import "embed"
 
-//go:embed schemas
+//go:embed schemas l10n
 var Bundle embed.FS

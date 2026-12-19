@@ -1,0 +1,58 @@
+en:
+  splash.header.logo: |-
+    ▄▄ ▄▄ ▄▄ ▄▄▄▄▄▄ ▄▄
+    ██▄██ ██   ██   ██
+    ██ ██ ██   ██   ██▄▄▄
+  splash.header.compactLogo: HITL
+  splash.header.tagline: HITL Studio development environment
+
+  splash.menu.newSession: New session
+  splash.menu.switchModel: Switch model
+  splash.menu.switchReasoning: Reasoning
+  splash.menu.addACP: Add agent
+  splash.menu.removeACP: Remove agent
+  splash.menu.themes: Themes
+  splash.menu.quit: Quit
+
+  splash.status.notAdded: not added
+  splash.status.agent: Agent
+  splash.status.model: Model
+  splash.status.reasoning: Reasoning
+  splash.status.notSelected: Not selected
+  splash.status.status: Status
+  splash.status.connected: connected
+  splash.status.disconnected: disconnected
+  splash.status.removingAgent: Removing agent
+
+  splash.connection.title: Add agent
+  splash.connection.description: Enter the %s to launch your agent
+  splash.connection.commandLink: ACP command
+  splash.connection.commandPlaceholder: Command
+  splash.connection.supportedAgentsURL: https://agentclientprotocol.com/get-started/agents#manual-setup
+  splash.connection.add: Add
+  splash.connection.remove: Remove
+  splash.connection.cancel: Cancel
+  splash.connection.emptyCommand: "Error: Empty command"
+  splash.connection.failed: Unable to configure ACP
+  splash.connection.connecting: Connecting to agent
+
+  splash.modelPicker.title: Switch model
+  splash.modelPicker.description: Choose an available model for your agent
+  splash.modelPicker.empty: No models are available
+  splash.modelPicker.switching: Switching model
+  splash.reasoningPicker.title: Reasoning level
+  splash.reasoningPicker.description: Choose how deeply the agent should reason
+  splash.reasoningPicker.empty: No reasoning levels are available
+  splash.reasoningPicker.switching: Switching reasoning level
+
+  splash.themePicker.title: Theme
+  splash.themePicker.description: Choose your terminal background color
+  splash.themePicker.dark: Dark
+  splash.themePicker.light: Light
+  splash.themePicker.terminal: Terminal colors
+
+  splash.help.previous: previous
+  splash.help.next: next
+  splash.help.select: select
+  splash.help.close: close
+  splash.help.quit: quit

@@ -26,11 +26,11 @@ func (s *Service) Send(ctx context.Context, content string) (<-chan models.Messa
 		return nil, err
 	}
 
-	client, err := s.Container.MakeAcpClient()
-	if err != nil {
+	client, exists := s.Container.MakeACPService().Client()
+	if !exists {
 		turn.closeChannel()
 		s.deactivate(turn)
-		return nil, fmt.Errorf("make acp client: %w", err)
+		return nil, errors.New("ACP client is not active")
 	}
 
 	userMessage := models.Message{

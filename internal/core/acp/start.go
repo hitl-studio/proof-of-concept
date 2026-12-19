@@ -81,8 +81,9 @@ func StartClient(
 	}
 
 	return &Client{
-		process:   process,
-		sessionID: session.SessionId,
+		process:       process,
+		sessionID:     session.SessionId,
+		configOptions: session.ConfigOptions,
 	}, nil
 }
 

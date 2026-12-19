@@ -3,12 +3,12 @@ package conversation
 import (
 	"sync"
 
-	"poc/internal/core/acp"
 	"poc/internal/domain/repositories"
+	acpservice "poc/internal/service/services/acp"
 )
 
 type Container interface {
-	MakeAcpClient() (*acp.Client, error)
+	MakeACPService() *acpservice.Service
 	MakeConversationRepository() repositories.Conversation
 }
 

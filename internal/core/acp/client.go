@@ -19,6 +19,7 @@ type Config struct {
 }
 
 type Client struct {
-	process   *io.ClientProcess
-	sessionID acp.SessionId
+	process       *io.ClientProcess
+	sessionID     acp.SessionId
+	configOptions []acp.SessionConfigOption
 }

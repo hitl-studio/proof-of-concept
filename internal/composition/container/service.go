@@ -6,6 +6,7 @@ import (
 	"poc/internal/domain/usecases"
 	"poc/internal/service/services"
 
+	acpusecase "poc/internal/service/usecases/acp"
 	"poc/internal/service/usecases/conversation"
 	"poc/internal/service/usecases/graph"
 	"poc/internal/service/usecases/project"
@@ -20,6 +21,18 @@ const (
 )
 
 // Scope
+
+func (c *Composition) MakeACPService() *services.ACP {
+	if c.acpService != nil {
+		return c.acpService
+	}
+
+	c.acpService = &services.ACP{
+		Container: c,
+	}
+
+	return c.acpService
+}
 
 func (c *Composition) MakeConversationService() *services.Conversation {
 	if c.conversationService != nil {
@@ -70,6 +83,12 @@ func (c *Composition) MakeProjectService() (*services.Project, error) {
 
 func (c *Composition) MakeVirtualTreeService() services.VirtualTree {
 	return services.VirtualTree{
+		Container: c,
+	}
+}
+
+func (c *Composition) MakeManageACPUseCase() usecases.ManageACP {
+	return acpusecase.UseCase{
 		Container: c,
 	}
 }

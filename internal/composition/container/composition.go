@@ -2,30 +2,51 @@ package container
 
 import (
 	"context"
-	"poc/internal/core/acp"
+	"poc/internal/composition/boot"
+	"poc/internal/core"
 	"poc/internal/core/fs"
-	"poc/internal/core/logger"
 	"poc/internal/core/mcp"
 	"poc/internal/data/storages"
-	"poc/internal/presentation/app"
+	"poc/internal/navigation"
+	"poc/internal/presentation"
 	"poc/internal/service/services"
+	"poc/internal/view/styles"
 
 	tea "charm.land/bubbletea/v2"
 )
 
 type Composition struct {
-	appContext           context.Context
-	program              *tea.Program
-	fileSystem           *fs.Manager
-	logger               *logger.Component
-	graphStorage         *storages.SematicGraph
-	conversationStorage  *storages.Conversation
-	registryStorage      *storages.SemanticRegistry
-	acpClient            *acp.Client
-	mcpServer            *mcp.Server
+	// Root
+	appContext context.Context
+	program    *tea.Program
+
+	// Core
+	fileSystem   *fs.Manager
+	localization *core.L10n
+	logger       *core.Logger
+	mcpServer    *mcp.Server
+
+	// Data
+	graphStorage        *storages.SematicGraph
+	conversationStorage *storages.Conversation
+	registryStorage     *storages.SemanticRegistry
+	settingsStorage     *storages.Settings
+
+	// Service
+	acpService           *services.ACP
 	conversationService  *services.Conversation
 	semanticGraphService *services.SemanticGraph
 	projectService       *services.Project
+
+	// Navigation
+	navigationRouter *navigation.Router
+
+	// Presentation
+	appModule    *presentation.App
+	splashModule *presentation.Splash
+
+	//View
+	stylesProvider *styles.Provider
 }
 
 func New(ctx context.Context) *Composition {
@@ -41,8 +62,16 @@ func (c *Composition) MakeProgram() *tea.Program {
 		return c.program
 	}
 
-	model := app.New(c)
-	c.program = tea.NewProgram(model)
+	appModule := c.MakeAppModule()
+	c.program = tea.NewProgram(appModule)
 
 	return c.program
+}
+
+// Transient
+
+func (c *Composition) MakeConfigurator() boot.Configurator {
+	return boot.Configurator{
+		Container: c,
+	}
 }

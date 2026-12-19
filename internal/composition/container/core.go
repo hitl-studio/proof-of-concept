@@ -3,32 +3,36 @@ package container
 import (
 	"context"
 	"fmt"
-	"os"
 	"path/filepath"
 
 	client "github.com/caelis-labs/acp-go-sdk"
 	"github.com/caelis-labs/acp-go-sdk/transport/stdio"
 	server "github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"poc/internal/core"
 	"poc/internal/core/acp"
 	"poc/internal/core/fs"
 	"poc/internal/core/fs/tools"
+	"poc/internal/core/l10n"
 	"poc/internal/core/logger"
 	"poc/internal/core/mcp"
 	"poc/internal/core/storages/file"
+	"poc/internal/core/storages/kv"
 	"poc/internal/core/storages/sqlite"
 )
 
 const (
-	acpAgentExecutablePath = "/opt/homebrew/bin/codex-acp"
-	codexExecutablePath    = "/opt/homebrew/bin/codex"
-	loggerStorageName      = "system.log"
-	acpClientName          = "poc"
-	acpClientVersion       = "0.0.0"
-	mcpServerName          = "poc"
-	mcpServerVersion       = "0.0.0"
-	mcpServerAddress       = "127.0.0.1:0"
-	mcpServerEndpointPath  = "/mcp"
+	loggerStorageName     = "system.log"
+	settingsStorageName   = "settings.db"
+	keyValueSchemaPath    = "schemas/key_value.sql"
+	acpClientName         = "poc"
+	acpClientVersion      = "0.0.0"
+	mcpServerName         = "poc"
+	mcpServerVersion      = "0.0.0"
+	mcpServerAddress      = "127.0.0.1:0"
+	mcpServerEndpointPath = "/mcp"
+	localizationLanguage  = "en"
+	localizationDefault   = "en"
 )
 
 // Scope
@@ -42,7 +46,24 @@ func (c *Composition) MakeFileManager() *fs.Manager {
 	return c.fileSystem
 }
 
-func (c *Composition) MakeLogger() (*logger.Component, error) {
+func (c *Composition) MakeL10n() *core.L10n {
+	if c.localization != nil {
+		return c.localization
+	}
+
+	component, err := l10n.New(l10n.Config{
+		Language:        localizationLanguage,
+		DefaultLanguage: localizationDefault,
+	})
+	if err != nil {
+		panic(fmt.Errorf("make localization component: %w", err))
+	}
+
+	c.localization = component
+	return c.localization
+}
+
+func (c *Composition) MakeLogger() (*core.Logger, error) {
 	if c.logger != nil {
 		return c.logger, nil
 	}
@@ -92,9 +113,15 @@ func (c *Composition) MakeMcpServer() (*mcp.Server, error) {
 	return c.mcpServer, nil
 }
 
+// Transient
+
 func (c *Composition) MakeAcpClient() (*acp.Client, error) {
-	if c.acpClient != nil {
-		return c.acpClient, nil
+	configuration, err := c.MakeSettingsRepository().GetACPConfiguration(c.appContext)
+	if err != nil {
+		return nil, fmt.Errorf("get ACP configuration: %w", err)
+	}
+	if configuration.Executable == "" {
+		return nil, fmt.Errorf("ACP is not configured")
 	}
 
 	projectRoot, err := c.MakeFileManager().CurrentDirectory()
@@ -108,13 +135,9 @@ func (c *Composition) MakeAcpClient() (*acp.Client, error) {
 
 	config := acp.Config{
 		Command: stdio.Command{
-			Executable: acpAgentExecutablePath,
+			Executable: configuration.Executable,
+			Args:       configuration.Arguments,
 			Dir:        projectRoot,
-			Env: append(
-				os.Environ(),
-				"CODEX_PATH="+codexExecutablePath,
-			),
-			Stderr: os.Stderr,
 		},
 		ClientInfo: &client.Implementation{
 			Name:    acpClientName,
@@ -141,11 +164,8 @@ func (c *Composition) MakeAcpClient() (*acp.Client, error) {
 		return nil, fmt.Errorf("start acp client: %w", err)
 	}
 
-	c.acpClient = client
-	return c.acpClient, nil
+	return client, nil
 }
-
-// Transient
 
 func (c *Composition) MakeListTool() tools.List {
 	return tools.NewList(
@@ -181,6 +201,25 @@ func (c *Composition) MakeSearchTool() tools.Search {
 			MaximumSearchResults: projectMaximumSearchResults,
 		},
 	)
+}
+
+func (c *Composition) MakeKeyValueStorage(
+	ctx context.Context,
+	directoryName string,
+	storageName string,
+) (*kv.Storage, error) {
+
+	database, err := c.MakeSQLiteStorage(
+		ctx,
+		directoryName,
+		storageName,
+		keyValueSchemaPath,
+	)
+	if err != nil {
+		return nil, fmt.Errorf("make kv storage: %w", err)
+	}
+
+	return &kv.Storage{DB: database}, nil
 }
 
 func (c *Composition) MakeFileStorage(
