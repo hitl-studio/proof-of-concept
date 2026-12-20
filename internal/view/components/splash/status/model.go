@@ -7,11 +7,17 @@ type Item struct {
 	Value string
 }
 
+type Status struct {
+	Label     string
+	Value     string
+	Connected bool
+}
+
 type Model struct {
 	Width     int
 	Indicator string
 	Message   string
-	Status    Item
+	Status    Status
 	Items     []Item
 	Styles    *styles.Provider
 }

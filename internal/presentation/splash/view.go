@@ -187,11 +187,12 @@ func (m *Model) statusView(width int) string {
 		} else if m.modelConfiguration.ReasoningID != "" {
 			modelValue += fmt.Sprintf(" (%s)", m.modelConfiguration.ReasoningID)
 		}
-		model.Status = status.Item{
-			Label: m.l10n.Text(statusLabelKey),
-			Value: m.l10n.Text(statusDisconnectedKey),
+		model.Status = status.Status{
+			Label:     m.l10n.Text(statusLabelKey),
+			Value:     m.l10n.Text(statusDisconnectedKey),
+			Connected: m.connectionState == connectionConnected,
 		}
-		if m.connectionState == connectionConnected {
+		if model.Status.Connected {
 			model.Status.Value = m.l10n.Text(statusConnectedKey)
 		}
 		model.Items = []status.Item{
@@ -209,25 +210,25 @@ func (m *Model) statusView(width int) string {
 	case operationConfiguringACP, operationLoadingModelOptions:
 		model.Indicator = m.progress.View()
 		model.Message = m.l10n.Text(connectingAgentKey)
-		model.Status = status.Item{}
+		model.Status = status.Status{}
 		model.Items = nil
 
 	case operationRemovingACP:
 		model.Indicator = m.progress.View()
 		model.Message = m.l10n.Text(removingAgentKey)
-		model.Status = status.Item{}
+		model.Status = status.Status{}
 		model.Items = nil
 
 	case operationSelectingModel:
 		model.Indicator = m.progress.View()
 		model.Message = m.l10n.Text(switchingModelKey)
-		model.Status = status.Item{}
+		model.Status = status.Status{}
 		model.Items = nil
 
 	case operationSelectingReasoning:
 		model.Indicator = m.progress.View()
 		model.Message = m.l10n.Text(switchingReasoningKey)
-		model.Status = status.Item{}
+		model.Status = status.Status{}
 		model.Items = nil
 	}
 

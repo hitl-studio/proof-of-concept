@@ -1,13 +1,15 @@
 package tokens
 
 const (
-	Neutral100 = "255"
-	Neutral200 = "252"
-	Neutral500 = "245"
-	Neutral700 = "240"
-	Neutral800 = "238"
-	Neutral900 = "235"
-	Neutral950 = "232"
-	Indigo500  = "63"
-	Indigo700  = "25"
+	BrightGray     = "255"
+	AmericanSilver = "252"
+	PhilippineGray = "245"
+	DavysGrey      = "240"
+	OuterSpace     = "238"
+	RaisinBlack    = "235"
+	VampireBlack   = "232"
+	CornflowerBlue = "63"
+	Endeavour      = "25"
+	GuppieGreen    = "48"
+	LightOrange    = "215"
 )

@@ -15,14 +15,17 @@ func Dark() Theme {
 	return Theme{
 		ID: DarkThemeID,
 		Colors: Colors{
-			ForegroundStrong:            tokens.Neutral100,
-			Foreground:                  tokens.Neutral200,
-			ForegroundMuted:             tokens.Neutral500,
-			Border:                      tokens.Neutral700,
-			Accent:                      tokens.Indigo500,
-			SelectionForeground:         tokens.Neutral100,
-			SelectionInactive:           tokens.Neutral800,
-			SelectionInactiveForeground: tokens.Neutral200,
+			ForegroundStrong:             tokens.BrightGray,
+			Foreground:                   tokens.AmericanSilver,
+			ForegroundMuted:              tokens.PhilippineGray,
+			Border:                       tokens.DavysGrey,
+			Accent:                       tokens.CornflowerBlue,
+			SelectionForeground:          tokens.BrightGray,
+			SelectionInactive:            tokens.OuterSpace,
+			SelectionInactiveForeground:  tokens.AmericanSilver,
+			StatusForeground:             tokens.VampireBlack,
+			StatusConnectedBackground:    tokens.GuppieGreen,
+			StatusDisconnectedBackground: tokens.LightOrange,
 		},
 	}
 }
@@ -31,14 +34,17 @@ func Light() Theme {
 	return Theme{
 		ID: LightThemeID,
 		Colors: Colors{
-			ForegroundStrong:            tokens.Neutral950,
-			Foreground:                  tokens.Neutral900,
-			ForegroundMuted:             tokens.Neutral700,
-			Border:                      tokens.Neutral500,
-			Accent:                      tokens.Indigo700,
-			SelectionForeground:         tokens.Neutral100,
-			SelectionInactive:           tokens.Neutral100,
-			SelectionInactiveForeground: tokens.Neutral900,
+			ForegroundStrong:             tokens.VampireBlack,
+			Foreground:                   tokens.RaisinBlack,
+			ForegroundMuted:              tokens.DavysGrey,
+			Border:                       tokens.PhilippineGray,
+			Accent:                       tokens.Endeavour,
+			SelectionForeground:          tokens.BrightGray,
+			SelectionInactive:            tokens.BrightGray,
+			SelectionInactiveForeground:  tokens.RaisinBlack,
+			StatusForeground:             tokens.VampireBlack,
+			StatusConnectedBackground:    tokens.GuppieGreen,
+			StatusDisconnectedBackground: tokens.LightOrange,
 		},
 	}
 }

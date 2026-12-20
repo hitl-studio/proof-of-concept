@@ -6,12 +6,15 @@ type Theme struct {
 }
 
 type Colors struct {
-	ForegroundStrong            string
-	Foreground                  string
-	ForegroundMuted             string
-	Border                      string
-	Accent                      string
-	SelectionForeground         string
-	SelectionInactive           string
-	SelectionInactiveForeground string
+	ForegroundStrong             string
+	Foreground                   string
+	ForegroundMuted              string
+	Border                       string
+	Accent                       string
+	SelectionForeground          string
+	SelectionInactive            string
+	SelectionInactiveForeground  string
+	StatusForeground             string
+	StatusConnectedBackground    string
+	StatusDisconnectedBackground string
 }

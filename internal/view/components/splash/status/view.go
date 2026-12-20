@@ -21,9 +21,9 @@ func (model Model) View() string {
 		segments = append(segments, renderItem(item, styles))
 	}
 
-	separator := styles.separator.Render(" · ")
+	separator := styles.separator.Render(" | ")
 	content := strings.Join(segments, separator)
-	status := renderItem(model.Status, styles)
+	status := renderStatus(model.Status, styles)
 
 	return align(content, status, max(model.Width, 1))
 }
@@ -39,6 +39,26 @@ func renderItem(item Item, styles Styles) string {
 	}
 
 	return styles.label.Render(item.Label) + " " + value
+}
+
+func renderStatus(status Status, styles Styles) string {
+	if status.Label == "" && status.Value == "" {
+		return ""
+	}
+	if status.Value == "" {
+		return styles.label.Render(status.Label)
+	}
+
+	style := styles.disconnected
+	if status.Connected {
+		style = styles.connected
+	}
+	value := style.Render(status.Value)
+	if status.Label == "" {
+		return value
+	}
+
+	return styles.label.Render(status.Label) + " " + value
 }
 
 func align(content, status string, width int) string {

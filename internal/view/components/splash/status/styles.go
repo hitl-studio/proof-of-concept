@@ -7,10 +7,12 @@ import (
 )
 
 type Styles struct {
-	message   lip.Style
-	label     lip.Style
-	value     lip.Style
-	separator lip.Style
+	message      lip.Style
+	label        lip.Style
+	value        lip.Style
+	separator    lip.Style
+	connected    lip.Style
+	disconnected lip.Style
 }
 
 func defaultStyles(theme styles.Theme) Styles {
@@ -23,5 +25,13 @@ func defaultStyles(theme styles.Theme) Styles {
 			Foreground(lip.Color(theme.Colors.ForegroundStrong)),
 		separator: lip.NewStyle().
 			Foreground(lip.Color(theme.Colors.Border)),
+		connected: lip.NewStyle().
+			Foreground(lip.Color(theme.Colors.StatusForeground)).
+			Background(lip.Color(theme.Colors.StatusConnectedBackground)).
+			Padding(0, 1),
+		disconnected: lip.NewStyle().
+			Foreground(lip.Color(theme.Colors.StatusForeground)).
+			Background(lip.Color(theme.Colors.StatusDisconnectedBackground)).
+			Padding(0, 1),
 	}
 }
