@@ -3,26 +3,23 @@ package splash
 import "charm.land/bubbles/v2/key"
 
 type keyMap struct {
-	Previous  key.Binding
-	Next      key.Binding
+	Navigate  key.Binding
 	Select    key.Binding
 	Quit      key.Binding
 	Interrupt key.Binding
 }
 
 type modalKeyMap struct {
-	Close key.Binding
+	Navigate key.Binding
+	Select   key.Binding
+	Close    key.Binding
 }
 
 func newKeyMap() keyMap {
 	return keyMap{
-		Previous: key.NewBinding(
-			key.WithKeys("up", "k"),
-			key.WithHelp("↑/k", "previous"),
-		),
-		Next: key.NewBinding(
-			key.WithKeys("down", "j"),
-			key.WithHelp("↓/j", "next"),
+		Navigate: key.NewBinding(
+			key.WithKeys("up", "down", "k", "j"),
+			key.WithHelp("↑/k", "navigate"),
 		),
 		Select: key.NewBinding(
 			key.WithKeys("enter"),
@@ -39,15 +36,23 @@ func newKeyMap() keyMap {
 }
 
 func (k keyMap) ShortHelp() []key.Binding {
-	return []key.Binding{k.Previous, k.Next, k.Select, k.Quit}
+	return []key.Binding{k.Navigate, k.Select, k.Quit}
 }
 
 func (k keyMap) FullHelp() [][]key.Binding {
-	return [][]key.Binding{{k.Previous, k.Next, k.Select, k.Quit}}
+	return [][]key.Binding{k.ShortHelp()}
 }
 
 func newModalKeyMap() modalKeyMap {
 	return modalKeyMap{
+		Navigate: key.NewBinding(
+			key.WithKeys("up", "down", "k", "j"),
+			key.WithHelp("↑/k", "navigate"),
+		),
+		Select: key.NewBinding(
+			key.WithKeys("enter"),
+			key.WithHelp("enter", "select"),
+		),
 		Close: key.NewBinding(
 			key.WithKeys("esc"),
 			key.WithHelp("esc", "close"),

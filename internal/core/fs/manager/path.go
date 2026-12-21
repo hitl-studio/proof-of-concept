@@ -2,10 +2,33 @@ package manager
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 )
+
+func (c *Component) AbbreviateHomePath(path string) string {
+	if runtime.GOOS == "windows" {
+		return path
+	}
+
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		return path
+	}
+
+	relative, err := filepath.Rel(home, path)
+	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
+		return path
+	}
+	if relative == "." {
+		return "~"
+	}
+
+	return filepath.Join("~", relative)
+}
 
 func (c *Component) ResolveExisting(
 	root string,

@@ -15,7 +15,6 @@ func (c *Composition) MakeAppModule() *app.Model {
 	}
 
 	c.appModule = app.New(c)
-
 	return c.appModule
 }
 
@@ -24,9 +23,6 @@ func (c *Composition) MakeSplashModule() *splash.Model {
 		return c.splashModule
 	}
 
-	c.splashModule = splash.New(c.appContext, c, splash.Config{
-		Version: applicationVersion,
-	})
-
+	c.splashModule = splash.New(c.appContext, c)
 	return c.splashModule
 }

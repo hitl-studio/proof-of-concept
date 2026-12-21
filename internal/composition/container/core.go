@@ -13,6 +13,7 @@ import (
 	"poc/internal/core/acp"
 	"poc/internal/core/fs"
 	"poc/internal/core/fs/tools"
+	"poc/internal/core/git"
 	"poc/internal/core/l10n"
 	"poc/internal/core/logger"
 	"poc/internal/core/mcp"
@@ -114,6 +115,10 @@ func (c *Composition) MakeMcpServer() (*mcp.Server, error) {
 }
 
 // Transient
+
+func (c *Composition) MakeGitManager() *git.Manager {
+	return &git.Manager{}
+}
 
 func (c *Composition) MakeAcpClient() (*acp.Client, error) {
 	configuration, err := c.MakeSettingsRepository().GetACPConfiguration(c.appContext)

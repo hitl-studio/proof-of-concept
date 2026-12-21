@@ -7,5 +7,5 @@ import (
 )
 
 func defaultStyle(theme styles.Theme) lip.Style {
-	return lip.NewStyle().Foreground(lip.Color(theme.Colors.Accent))
+	return lip.NewStyle().Foreground(lip.Color(theme.Colors.ForegroundStrong))
 }

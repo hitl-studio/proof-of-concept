@@ -14,6 +14,13 @@ type acpConfigurationLoaded struct {
 	err                error
 }
 
+type projectConfigurationLoaded struct {
+	appVersion  string
+	projectPath string
+	gitBranch   string
+	err         error
+}
+
 type acpConfigured struct {
 	configuration      models.ACPConfiguration
 	modelConfiguration models.ACPModelConfiguration
@@ -43,6 +50,24 @@ type acpReasoningSelectionApplied struct {
 
 type themeConfigurationSaved struct {
 	err error
+}
+
+func (m *Model) loadProjectConfiguration() tea.Cmd {
+	return func() tea.Msg {
+		fileManager := m.container.MakeFileManager()
+		projectPath, err := fileManager.CurrentDirectory()
+		if err != nil {
+			return projectConfigurationLoaded{
+				err: fmt.Errorf("get project path: %w", err),
+			}
+		}
+
+		return projectConfigurationLoaded{
+			appVersion:  "0.0.1",
+			projectPath: fileManager.AbbreviateHomePath(projectPath),
+			gitBranch:   m.container.MakeGitManager().CurrentBranch(projectPath),
+		}
+	}
 }
 
 func (m *Model) loadACPConfiguration() tea.Cmd {

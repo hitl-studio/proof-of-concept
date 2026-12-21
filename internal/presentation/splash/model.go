@@ -4,6 +4,8 @@ import (
 	"context"
 
 	"poc/internal/core"
+	"poc/internal/core/fs"
+	"poc/internal/core/git"
 	"poc/internal/domain/models"
 	"poc/internal/domain/repositories"
 	"poc/internal/domain/usecases"
@@ -18,14 +20,12 @@ import (
 )
 
 type Container interface {
+	MakeFileManager() *fs.Manager
+	MakeGitManager() *git.Manager
 	MakeL10n() *core.L10n
 	MakeManageACPUseCase() usecases.ManageACP
 	MakeSettingsRepository() repositories.Settings
 	MakeStylesProvider() *styles.Provider
-}
-
-type Config struct {
-	Version string
 }
 
 type menuItem struct {
@@ -36,11 +36,14 @@ type menuItem struct {
 type Model struct {
 	container Container
 	context   context.Context
-	config    Config
 
 	// Layout
 	width  int
 	height int
+
+	// Project
+	projectPath string
+	gitBranch   string
 
 	// Styles and localization
 	l10n   *core.L10n
@@ -63,16 +66,16 @@ type Model struct {
 	modelConfiguration models.ACPModelConfiguration
 
 	// Misc
+	appVersion      string
 	cursor          int
 	operation       operation
 	connectionState connectionState
 }
 
-func New(ctx context.Context, container Container, config Config) *Model {
+func New(ctx context.Context, container Container) *Model {
 	return &Model{
 		container: container,
 		context:   ctx,
-		config:    config,
 		width:     80,
 		height:    24,
 		keys:      newKeyMap(),
@@ -83,5 +86,8 @@ func New(ctx context.Context, container Container, config Config) *Model {
 }
 
 func (m *Model) Init() tea.Cmd {
-	return m.loadACPConfiguration()
+	return tea.Batch(
+		m.loadACPConfiguration(),
+		m.loadProjectConfiguration(),
+	)
 }

@@ -15,6 +15,9 @@ import (
 
 func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
+	case projectConfigurationLoaded:
+		m.handleProjectConfigurationLoaded(msg)
+
 	case acpConfigurationLoaded:
 		m.handleACPConfigurationLoaded(msg)
 
@@ -47,6 +50,16 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	}
 
 	return m.updateActiveComponent(msg)
+}
+
+func (m *Model) handleProjectConfigurationLoaded(msg projectConfigurationLoaded) {
+	if msg.err != nil {
+		return
+	}
+
+	m.appVersion = msg.appVersion
+	m.projectPath = msg.projectPath
+	m.gitBranch = msg.gitBranch
 }
 
 func (m *Model) handleACPConfigurationLoaded(msg acpConfigurationLoaded) {
@@ -231,11 +244,12 @@ func (m *Model) handleThemeFormKeyPress(
 
 func (m *Model) handleMenuKeyPress(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch {
-	case key.Matches(msg, m.keys.Previous):
-		m.moveMenuCursor(-1)
-
-	case key.Matches(msg, m.keys.Next):
-		m.moveMenuCursor(1)
+	case key.Matches(msg, m.keys.Navigate):
+		if msg.String() == "up" || msg.String() == "k" {
+			m.moveMenuCursor(-1)
+		} else {
+			m.moveMenuCursor(1)
+		}
 
 	case key.Matches(msg, m.keys.Select):
 		return m.selectMenuItem()
