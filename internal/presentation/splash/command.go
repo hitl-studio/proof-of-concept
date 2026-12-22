@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"poc/internal/domain/models"
+	keys "poc/internal/resources/generated/config"
 
 	tea "charm.land/bubbletea/v2"
 )
@@ -54,6 +55,14 @@ type themeConfigurationSaved struct {
 
 func (m *Model) loadProjectConfiguration() tea.Cmd {
 	return func() tea.Msg {
+		config := m.container.MakeApplicationConfig()
+		appVersion, err := config.String(keys.ApplicationVersionKey)
+		if err != nil {
+			return projectConfigurationLoaded{
+				err: fmt.Errorf("get application version: %w", err),
+			}
+		}
+
 		fileManager := m.container.MakeFileManager()
 		projectPath, err := fileManager.CurrentDirectory()
 		if err != nil {
@@ -63,7 +72,7 @@ func (m *Model) loadProjectConfiguration() tea.Cmd {
 		}
 
 		return projectConfigurationLoaded{
-			appVersion:  "0.0.1",
+			appVersion:  appVersion,
 			projectPath: fileManager.AbbreviateHomePath(projectPath),
 			gitBranch:   m.container.MakeGitManager().CurrentBranch(projectPath),
 		}

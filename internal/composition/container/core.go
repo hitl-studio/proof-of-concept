@@ -11,6 +11,7 @@ import (
 
 	"poc/internal/core"
 	"poc/internal/core/acp"
+	"poc/internal/core/config"
 	"poc/internal/core/fs"
 	"poc/internal/core/fs/tools"
 	"poc/internal/core/git"
@@ -37,6 +38,20 @@ const (
 )
 
 // Scope
+
+func (c *Composition) MakeApplicationConfig() *core.Config {
+	if c.applicationConfig != nil {
+		return c.applicationConfig
+	}
+
+	component, err := config.New()
+	if err != nil {
+		panic(fmt.Errorf("make application configuration component: %w", err))
+	}
+
+	c.applicationConfig = component
+	return c.applicationConfig
+}
 
 func (c *Composition) MakeFileManager() *fs.Manager {
 	if c.fileSystem != nil {

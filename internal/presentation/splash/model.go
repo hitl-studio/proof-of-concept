@@ -20,6 +20,7 @@ import (
 )
 
 type Container interface {
+	MakeApplicationConfig() *core.Config
 	MakeFileManager() *fs.Manager
 	MakeGitManager() *git.Manager
 	MakeL10n() *core.L10n

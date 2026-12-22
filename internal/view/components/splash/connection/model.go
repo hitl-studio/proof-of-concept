@@ -6,19 +6,11 @@ import (
 	"strings"
 
 	"poc/internal/core"
+	keys "poc/internal/resources/generated/l10n"
 	"poc/internal/view/styles"
 
 	"charm.land/huh/v2"
 	"github.com/charmbracelet/x/ansi"
-)
-
-const (
-	titleKey        = "splash.connection.title"
-	descriptionKey  = "splash.connection.description"
-	linkKey         = "splash.connection.commandLink"
-	placeholderKey  = "splash.connection.commandPlaceholder"
-	urlKey          = "splash.connection.supportedAgentsURL"
-	emptyCommandKey = "splash.connection.emptyCommand"
 )
 
 type Model struct {
@@ -35,27 +27,27 @@ func New(
 
 	model := &Model{Command: command}
 	commandLink := ansi.SetHyperlink(
-		l10n.Text(urlKey),
+		l10n.Text(keys.SplashConnectionSupportedAgentsURLKey),
 	) +
-		l10n.Text(linkKey) +
+		l10n.Text(keys.SplashConnectionCommandLinkKey) +
 		ansi.ResetHyperlink()
 	commandInput := huh.NewInput().
 		Key("command").
-		Placeholder(l10n.Text(placeholderKey)).
+		Placeholder(l10n.Text(keys.SplashConnectionCommandPlaceholderKey)).
 		Prompt("› ").
 		Value(&model.Command).
 		Validate(func(value string) error {
 			if strings.TrimSpace(value) == "" {
-				return errors.New(l10n.Text(emptyCommandKey))
+				return errors.New(l10n.Text(keys.SplashConnectionEmptyCommandKey))
 			}
 			return nil
 		})
 
 	model.Form = huh.NewForm(
 		huh.NewGroup(commandInput).
-			Title(l10n.Text(titleKey)).
+			Title(l10n.Text(keys.SplashConnectionTitleKey)).
 			Description(fmt.Sprintf(
-				l10n.Text(descriptionKey),
+				l10n.Text(keys.SplashConnectionDescriptionKey),
 				commandLink,
 			)),
 	).

@@ -21,10 +21,11 @@ type Composition struct {
 	program    *tea.Program
 
 	// Core
-	fileSystem   *fs.Manager
-	localization *core.L10n
-	logger       *core.Logger
-	mcpServer    *mcp.Server
+	applicationConfig *core.Config
+	fileSystem        *fs.Manager
+	localization      *core.L10n
+	logger            *core.Logger
+	mcpServer         *mcp.Server
 
 	// Data
 	graphStorage        *storages.SematicGraph

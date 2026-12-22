@@ -2,14 +2,10 @@ package themes
 
 import (
 	"poc/internal/core"
+	keys "poc/internal/resources/generated/l10n"
 	"poc/internal/view/styles"
 
 	"charm.land/huh/v2"
-)
-
-const (
-	titleKey       = "splash.themePicker.title"
-	descriptionKey = "splash.themePicker.description"
 )
 
 type Option struct {
@@ -46,8 +42,8 @@ func New(
 
 	model.Form = huh.NewForm(
 		huh.NewGroup(selector).
-			Title(l10n.Text(titleKey)).
-			Description(l10n.Text(descriptionKey)),
+			Title(l10n.Text(keys.SplashThemePickerTitleKey)).
+			Description(l10n.Text(keys.SplashThemePickerDescriptionKey)),
 	).
 		WithShowHelp(false).
 		WithTheme(formTheme(themes.Current()))

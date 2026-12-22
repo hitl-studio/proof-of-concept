@@ -2,17 +2,13 @@ package llm
 
 import (
 	"poc/internal/core"
+	keys "poc/internal/resources/generated/l10n"
 	"poc/internal/view/styles"
 
 	"charm.land/huh/v2"
 )
 
-const (
-	titleKey       = "splash.modelPicker.title"
-	descriptionKey = "splash.modelPicker.description"
-	emptyKey       = "splash.modelPicker.empty"
-	visibleOptions = 4
-)
+const visibleOptions = 4
 
 type Option struct {
 	ID   string
@@ -38,7 +34,7 @@ func New(
 	model := &Model{
 		ModelID:   currentID,
 		optionIDs: make([]string, 0, len(options)),
-		title:     l10n.Text(titleKey),
+		title:     l10n.Text(keys.SplashModelPickerTitleKey),
 	}
 	selectOptions := make([]huh.Option[string], 0, len(options))
 	for _, option := range options {
@@ -58,12 +54,12 @@ func New(
 		selector.Height(visibleOptions)
 	}
 	if len(selectOptions) == 0 {
-		selector.Title(l10n.Text(emptyKey))
+		selector.Title(l10n.Text(keys.SplashModelPickerEmptyKey))
 	}
 
 	model.group = huh.NewGroup(selector).
 		Title(model.title).
-		Description(l10n.Text(descriptionKey))
+		Description(l10n.Text(keys.SplashModelPickerDescriptionKey))
 	model.Form = huh.NewForm(model.group).
 		WithShowHelp(false).
 		WithTheme(formTheme(themes.Current()))

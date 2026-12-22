@@ -1,0 +1,43 @@
+# App
+application.version: "0.0.1"
+application.windowTitle: "HITL Studio"
+
+# Data
+storage.stateDirectory: ".hitl"
+storage.conversation.file: "conversation.db"
+storage.conversation.schema: "schemas/conversation.sql"
+storage.graph.file: "graph.db"
+storage.graph.schema: "schemas/semantic_graph.sql"
+storage.registry.file: "registry.yaml"
+storage.settings.file: "settings.db"
+storage.logger.file: "system.log"
+storage.keyValue.schema: "schemas/key_value.sql"
+
+#SQLite
+sqlite.driver: "sqlite"
+sqlite.busyTimeoutMs: 3000
+
+#ACP
+acp.client.name: "poc"
+acp.client.version: "0.0.0"
+
+# MCP
+mcp.server.name: "poc"
+mcp.server.version: "0.0.0"
+mcp.server.address: "127.0.0.1:0"
+mcp.server.endpointPath: "/mcp"
+
+# L10n
+localization.resourcesRoot: "l10n"
+localization.language: "en"
+localization.defaultLanguage: "en"
+
+# Project
+project.versionControlDirectory: ".git"
+project.maxTextFileSizeBytes: 4194304
+project.search.defaultResults: 100
+project.search.maximumResults: 500
+project.materialization.snapshotSuffix: ".new"
+project.materialization.backupSuffix: ".old"
+project.materialization.fileMode: 420 # 0o644
+project.materialization.directoryMode: 493 # 0o755

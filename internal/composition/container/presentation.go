@@ -5,8 +5,6 @@ import (
 	"poc/internal/presentation/splash"
 )
 
-const applicationVersion = "0.0.1"
-
 // Scope
 
 func (c *Composition) MakeAppModule() *app.Model {
